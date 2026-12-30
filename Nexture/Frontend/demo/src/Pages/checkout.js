@@ -45,7 +45,7 @@ const Checkout = () => {
   };
 
   try {
-    const res = await fetch('http://localhost:6500/api/orders', {
+    const res = await fetch(`${process.env.REACT_APP_ADMIN_API_URL || 'http://localhost:6500'}/api/orders`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(orderData),

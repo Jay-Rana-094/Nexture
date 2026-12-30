@@ -22,7 +22,7 @@ function App() {
 
   return (
     <>
-      <BrowserRouter>
+      <BrowserRouter basename={process.env.PUBLIC_URL || undefined}>
         <Routes>
           <Route path="/" element={<Login />} />
           {/* <Route path="/register" element={<Register />} /> */}

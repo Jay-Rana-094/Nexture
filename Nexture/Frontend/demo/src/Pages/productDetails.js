@@ -13,8 +13,8 @@ const ProductDetails = () => {
     const fetchBoth = async () => {
       try {
         const [productRes, detailsRes] = await Promise.all([
-          fetch(`http://localhost:6500/api/products/${id}`),
-          fetch(`http://localhost:6500/api/productDetails/${id}`)
+          fetch(`${process.env.REACT_APP_ADMIN_API_URL || 'http://localhost:6500'}/api/products/${id}`),
+          fetch(`${process.env.REACT_APP_ADMIN_API_URL || 'http://localhost:6500'}/api/productDetails/${id}`)
         ]);
 
         const productData = await productRes.json();

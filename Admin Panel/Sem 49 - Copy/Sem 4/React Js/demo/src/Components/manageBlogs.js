@@ -9,7 +9,7 @@ const ManageBlogs = () => {
 
   const fetchBlogs = async () => {
     try {
-      const res = await fetch('http://localhost:6500/api/blogs');
+      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:6500'}/api/blogs`);
       const data = await res.json();
       setBlogs(data);
     } catch (err) {
@@ -20,7 +20,7 @@ const ManageBlogs = () => {
   const deleteBlog = async (id) => {
     if (!window.confirm('Are you sure you want to delete this blog?')) return;
     try {
-      await fetch(`http://localhost:6500/api/blogs/${id}`, { method: 'DELETE' });
+      await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:6500'}/api/blogs/${id}`, { method: 'DELETE' });
       fetchBlogs();
     } catch (err) {
       console.error('❌ Error deleting blog:', err);
@@ -43,7 +43,7 @@ const ManageBlogs = () => {
 
   const saveEdit = async () => {
     try {
-      await fetch(`http://localhost:6500/api/blogs/${editId}`, {
+      await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:6500'}/api/blogs/${editId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(editForm),

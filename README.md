@@ -96,3 +96,9 @@ Or bring up the admin backend stack with Docker:
 cd "Admin Panel/Sem 49 - Copy/Sem 4/Node js"
 docker compose up --build
 ```
+
+## Deployment
+
+EC2 deployment (subpaths of an existing nginx domain, PM2 backends) is documented
+in [deploy/DEPLOY.md](deploy/DEPLOY.md), with `deploy/ecosystem.config.js` and
+`deploy/nginx-nexture.conf`.

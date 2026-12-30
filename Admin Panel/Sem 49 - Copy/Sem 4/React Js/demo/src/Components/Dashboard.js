@@ -10,7 +10,7 @@ const Dashboard = () => {
   const [blogCount, setBlogCount] = useState(0);
   const fetchBlogs = async () => {
     try {
-      const res = await fetch('http://localhost:6500/api/blogs');
+      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:6500'}/api/blogs`);
       const data = await res.json();
       setBlogCount(data.length);
     } catch (err) {
@@ -37,7 +37,7 @@ useEffect(() => {
 
   const fetchProducts = async () => {
     try {
-      const res = await fetch('http://localhost:6500/api/products');
+      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:6500'}/api/products`);
       const data = await res.json();
       setProducts(data);
       prepareWeeklyData(data);

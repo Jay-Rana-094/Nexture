@@ -13,10 +13,10 @@ const MyOrders = () => {
       try {
         let res;
         if (userId) {
-          res = await fetch(`http://localhost:6500/api/orders/user/${userId}`);
+          res = await fetch(`${process.env.REACT_APP_ADMIN_API_URL || 'http://localhost:6500'}/api/orders/user/${userId}`);
         } else {
           // fallback: fetch all and filter by email
-          res = await fetch('http://localhost:6500/api/orders');
+          res = await fetch(`${process.env.REACT_APP_ADMIN_API_URL || 'http://localhost:6500'}/api/orders`);
         }
         const data = await res.json();
         const my = userId ? data : data.filter(o => (o.email && o.email === userEmail));

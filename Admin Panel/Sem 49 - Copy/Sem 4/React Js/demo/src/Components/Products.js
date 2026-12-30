@@ -27,7 +27,7 @@ const Products = () => {
 
   const fetchProducts = async () => {
     try {
-      const res = await fetch('http://localhost:6500/api/products');
+      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:6500'}/api/products`);
       const data = await res.json();
       setProducts(data);
     } catch (err) {
@@ -42,7 +42,7 @@ const Products = () => {
     if (!confirmDelete) return;
 
     try {
-      const res = await fetch(`http://localhost:6500/api/products/${id}`, {
+      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:6500'}/api/products/${id}`, {
         method: 'DELETE',
       });
       const result = await res.json();
@@ -74,7 +74,7 @@ const Products = () => {
 
   const saveEdit = async (id) => {
     try {
-      const res = await fetch(`http://localhost:6500/api/products/${id}`, {
+      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:6500'}/api/products/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(editForm),

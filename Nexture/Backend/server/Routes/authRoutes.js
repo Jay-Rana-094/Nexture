@@ -11,7 +11,7 @@ const User = require('../Models/User');
 passport.use(new GoogleStrategy({
   clientID: process.env.GOOGLE_CLIENT_ID,
   clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-  callbackURL: 'http://localhost:6600/api/auth/google/callback'
+  callbackURL: process.env.GOOGLE_CALLBACK_URL || 'http://localhost:6600/api/auth/google/callback'
 }, async (accessToken, refreshToken, profile, done) => {
   try {
     let user = await User.findOne({ email: profile.emails[0].value });
@@ -48,7 +48,7 @@ router.get('/google/callback',
   passport.authenticate('google', { failureRedirect: '/login' }),
   (req, res) => {
     const token = req.user.token;
-    res.redirect(`http://localhost:3000/products?token=${token}`);
+    res.redirect(`${process.env.GOOGLE_OAUTH_SUCCESS_REDIRECT || 'http://localhost:3000/products'}?token=${token}`);
   }
 );
 

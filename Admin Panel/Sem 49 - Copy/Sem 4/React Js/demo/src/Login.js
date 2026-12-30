@@ -18,7 +18,7 @@ const Login = () => {
     }
 
     try {
-      const res = await fetch('http://localhost:6500/api/auth/login', {
+      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:6500'}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
@@ -74,7 +74,7 @@ const Login = () => {
             Login
           </button>
           <button
-  onClick={() => window.location.href = 'http://localhost:6500/auth/google'}
+  onClick={() => window.location.href = `${process.env.REACT_APP_API_URL || 'http://localhost:6500'}/auth/google`}
   className="bg-red-500 text-white px-4 py-2 rounded shadow"
 >
   Sign in with Google

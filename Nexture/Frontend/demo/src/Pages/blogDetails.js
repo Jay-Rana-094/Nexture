@@ -9,7 +9,7 @@ const BlogDetails = () => {
   useEffect(() => {
     const fetchBlog = async () => {
       try {
-        const res = await fetch(`http://localhost:6500/api/blogs/${id}`);
+        const res = await fetch(`${process.env.REACT_APP_ADMIN_API_URL || 'http://localhost:6500'}/api/blogs/${id}`);
         const data = await res.json();
 
         if (res.ok) {

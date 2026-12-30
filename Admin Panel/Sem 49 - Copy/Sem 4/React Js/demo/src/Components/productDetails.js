@@ -26,7 +26,7 @@ const ProductDetails = () => {
   // Fetch product info
   const fetchProductInfo = async () => {
     try {
-      const res = await fetch(`http://localhost:6500/api/products/${productId}`);
+      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:6500'}/api/products/${productId}`);
       const data = await res.json();
       setProduct(data);
     } catch (err) {
@@ -37,7 +37,7 @@ const ProductDetails = () => {
   // Fetch product details (if already exist)
   const fetchProductDetails = async () => {
     try {
-      const res = await fetch(`http://localhost:6500/api/productDetails/${productId}`);
+      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:6500'}/api/productDetails/${productId}`);
       if (res.ok) {
         const data = await res.json();
         setForm({
@@ -71,7 +71,7 @@ const ProductDetails = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch(`http://localhost:6500/api/productDetails`, {
+      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:6500'}/api/productDetails`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ productId, ...form })

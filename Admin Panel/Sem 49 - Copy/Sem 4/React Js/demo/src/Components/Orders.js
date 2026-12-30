@@ -7,7 +7,7 @@ const Orders = () => {
 
   const fetchOrders = async () => {
     try {
-      const res = await fetch('http://localhost:6500/api/orders');
+      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:6500'}/api/orders`);
       const data = await res.json();
       setOrders(data);
     } catch (err) {

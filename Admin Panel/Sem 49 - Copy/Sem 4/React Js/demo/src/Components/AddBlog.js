@@ -11,7 +11,7 @@ const AddBlog = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://localhost:6500/api/blogs', {
+      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:6500'}/api/blogs`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),

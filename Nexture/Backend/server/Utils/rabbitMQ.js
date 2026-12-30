@@ -6,7 +6,7 @@ let channel = null;
 
 const connectRabbitMQ = async () => {
     try {
-        const connection = await amqp.connect('amqp://localhost');
+        const connection = await amqp.connect(process.env.RABBITMQ_URL || 'amqp://localhost');
         channel = await connection.createChannel();
         console.log('✅ RabbitMQ Connected');
 
